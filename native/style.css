@@ -1,0 +1,164 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 20px;
+  background: #10141d;
+  color: #dce5f2;
+  font-family: monospace;
+}
+
+header, main, footer {
+  width: 100%;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+  flex-shrink: 0;
+}
+
+header {
+  margin-top: auto;
+  padding: 16px 24px;
+  background: #252d3b;
+  border: 1px solid #39465b;
+  border-radius: 10px 10px 0 0;
+}
+
+h1 {
+  margin: 0;
+  color: #a9bad0;
+  font-size: 15px;
+}
+
+main {
+  padding: 32px 40px;
+  background: #1a202c;
+  border: 1px solid #39465b;
+  border-top: 0;
+  animation: appear 0.4s ease-out;
+}
+
+h2 {
+  margin: 0 0 28px;
+  color: #8fcfff;
+  font-size: 22px;
+}
+
+h2::before {
+  content: "// ";
+  color: #8292a8;
+}
+
+p {
+  line-height: 1.6;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.login-form > p {
+  margin: 22px 0 10px;
+}
+
+label {
+  color: #b7d3fa;
+}
+
+label[for="login"], label[for="password"] {
+  display: block;
+  margin-bottom: 6px;
+}
+
+label[for="login"]::before, label[for="password"]::before {
+  content: "const ";
+  color: #d7a8ef;
+}
+
+label[for="login"]::after, label[for="password"]::after {
+  content: " =";
+  color: #e1e7f0;
+}
+
+input[type="text"], input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #526079;
+  border-radius: 5px;
+  background: #101722;
+  color: #d5efb1;
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+  color: #8292a8;
+}
+
+input[type="checkbox"] {
+  accent-color: #85bfff;
+}
+
+button {
+  padding: 10px 14px;
+  margin: 0 8px 8px 0;
+  border: 1px solid #526079;
+  border-radius: 5px;
+  background: #303c4e;
+  color: #f0f5ff;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+button:hover {
+  background: #40536b;
+  border-color: #8fcfff;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid #8fcfff;
+  outline-offset: 3px;
+}
+
+#remember:checked + label {
+  color: #d5efb1;
+}
+
+footer {
+  margin-bottom: auto;
+  padding: 12px 24px;
+  border: 1px solid #39465b;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: #252d3b;
+  color: #a9bad0;
+}
+
+footer p {
+  margin: 0;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  body { padding: 20px 12px; }
+  main { padding: 24px 18px; }
+  button { width: 100%; margin-right: 0; }
+}
+

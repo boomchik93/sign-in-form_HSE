@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Форма авторизации</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
@@ -13,21 +14,23 @@
   <main>
     <h2>Вход в аккаунт</h2>
 
-    <form>
-      <p>Войти через социальную сеть:</p>
-      <button type="button">Войти через Google</button>
-      <button type="button">Войти через VK</button>
+    <form class="login-form">
+      <fieldset>
+        <legend>Войти через социальную сеть:</legend>
+        <button type="button">Войти через Google</button>
+        <button type="button">Войти через VK</button>
+      </fieldset>
 
-      <p>Или введите логин и пароль:</p>
+      <p>Или введите логин и пароль. Оба поля обязательны.</p>
 
       <p>
         <label for="login">Логин</label>
-        <input type="text" id="login" name="login" autocomplete="username" required>
+        <input type="text" id="login" name="login" autocomplete="username" placeholder="Введите логин" required>
       </p>
 
       <p>
         <label for="password">Пароль</label>
-        <input type="password" id="password" name="password" autocomplete="current-password" required>
+        <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Введите пароль" required>
       </p>
 
       <p>
