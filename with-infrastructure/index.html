@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Форма авторизации</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div class="binary-background" aria-hidden="true"></div>
+    <div class="notification" role="alert" aria-atomic="true">
+      <span id="notification-text"></span>
+    </div>
+    <header>
+      <h1>Форма авторизации</h1>
+      <button type="button" id="theme-button">Светлая тема</button>
+    </header>
+
+    <main>
+      <h2>Вход в аккаунт</h2>
+
+      <form class="login-form" novalidate>
+        <fieldset>
+          <legend>Войти через социальную сеть:</legend>
+          <div class="social-buttons">
+            <button type="button" class="social-button">Войти через Google</button>
+            <button type="button" class="social-button">Войти через VK</button>
+          </div>
+        </fieldset>
+
+        <p>Или введите логин и пароль. Оба поля обязательны.</p>
+
+        <p>
+          <label for="login">Логин</label>
+          <input
+            type="text"
+            id="login"
+            name="login"
+            autocomplete="username"
+            placeholder="Введите логин"
+            aria-describedby="login-error"
+            required
+          />
+          <span id="login-error" class="error"></span>
+        </p>
+
+        <p>
+          <label for="password">Пароль</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            placeholder="Введите пароль"
+            aria-describedby="password-error"
+            required
+          />
+          <span id="password-error" class="error"></span>
+        </p>
+
+        <p>
+          <input type="checkbox" id="remember" name="remember" aria-describedby="remember-note" />
+          <label for="remember">Сохранять сессию</label>
+          <small id="remember-note"
+            >Сохраняются только учебные логин и пароль. Настоящая сессия не создаётся.</small
+          >
+        </p>
+
+        <button type="submit">Войти</button>
+        <p id="message" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <footer>
+      <p>Форма авторизации</p>
+    </footer>
+    <script type="module" src="./src/script.ts"></script>
+  </body>
+</html>
