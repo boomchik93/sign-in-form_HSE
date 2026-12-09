@@ -1,0 +1,511 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 20px;
+  background: #10141d;
+  color: #f1f5fb;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 15px;
+}
+
+header,
+main,
+footer {
+  width: 100%;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+  flex-shrink: 0;
+}
+
+header {
+  margin-top: auto;
+  padding: 16px 24px;
+  background: #29394e;
+  border: 1px solid #637b97;
+  border-radius: 10px 10px 0 0;
+}
+
+h1 {
+  margin: 0;
+  color: #e2edfa;
+  font-size: 15px;
+}
+
+main {
+  padding: 32px 40px;
+  background: #151d2b;
+  border: 1px solid #637b97;
+  border-top: 0;
+  animation: appear 0.4s ease-out;
+}
+
+h2 {
+  margin: 0 0 28px;
+  color: #8fcfff;
+  font-size: 22px;
+}
+
+h2::before {
+  content: '// ';
+  color: #8292a8;
+}
+
+p {
+  line-height: 1.6;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.login-form > p {
+  margin: 22px 0 10px;
+}
+
+label {
+  color: #b7d3fa;
+}
+
+label[for='login'],
+label[for='password'] {
+  display: block;
+  margin-bottom: 6px;
+}
+
+label[for='login']::before,
+label[for='password']::before {
+  content: 'const ';
+  color: #d7a8ef;
+  font-family: monospace;
+}
+
+label[for='login']::after,
+label[for='password']::after {
+  content: ' =';
+  color: #e1e7f0;
+}
+
+input[type='text'],
+input[type='password'] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #8395ab;
+  border-radius: 5px;
+  background: #101722;
+  color: #d5efb1;
+  font: inherit;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+input::placeholder {
+  color: #8292a8;
+}
+
+input[type='checkbox'] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0 6px 0 0;
+  border: 1px solid #8395ab;
+  border-radius: 4px;
+  background: #101722;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+input[type='checkbox']:checked {
+  background: #85bfff;
+  border-color: #85bfff;
+}
+
+input[type='checkbox']:checked::before {
+  content: '✓';
+  display: block;
+  color: #101722;
+  text-align: center;
+  line-height: 16px;
+}
+
+#remember-note {
+  display: block;
+  margin-top: 8px;
+  color: #b7c8db;
+  line-height: 1.4;
+}
+
+.light-theme input[type='checkbox'] {
+  background: #f7f9fc;
+  border-color: #718198;
+}
+
+.light-theme input[type='checkbox']:checked {
+  background: #85bfff;
+}
+
+.light-theme #remember-note {
+  color: #465b70;
+}
+
+button {
+  padding: 10px 14px;
+  margin: 0 8px 8px 0;
+  border: 1px solid #8395ab;
+  border-radius: 5px;
+  background: #425b77;
+  color: #f0f5ff;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+button:hover {
+  background: #526e90;
+  border-color: #8fcfff;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #8fcfff;
+  outline-offset: 3px;
+}
+
+#remember:checked + label {
+  color: #d5efb1;
+}
+
+footer {
+  margin-bottom: auto;
+  padding: 12px 24px;
+  border: 1px solid #637b97;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: #29394e;
+  color: #e2edfa;
+}
+
+footer p {
+  margin: 0;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 12px;
+  }
+  main {
+    padding: 24px 18px;
+  }
+  button {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+.error {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+input[aria-invalid='true'] {
+  border-color: #ffb4ad;
+}
+#message {
+  color: #d5efb1;
+}
+#message:empty {
+  display: none;
+}
+
+.binary-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 10%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 10%, transparent 100%);
+}
+
+.binary-canvas {
+  display: block;
+  animation: fall 40s linear infinite;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+header,
+main,
+footer {
+  position: relative;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#theme-button {
+  width: auto;
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+header,
+footer {
+  background: #20283a;
+  border-color: #53627a;
+}
+
+main {
+  background: #171d2d;
+  border-color: #53627a;
+}
+
+.social-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.social-buttons button {
+  width: 100%;
+  margin: 0;
+}
+
+.social-buttons button:first-child {
+  background: #383253;
+  border-color: #a88bc7;
+  color: #f0e5ff;
+}
+
+.social-buttons button:last-child {
+  background: #263f56;
+  border-color: #7fa8c3;
+  color: #e2f3ff;
+}
+
+.login-form button[type='submit'] {
+  width: 100%;
+  margin: 0;
+  background: #91d6c1;
+  border-color: #a9e8d4;
+  color: #102c29;
+}
+
+.social-buttons button:first-child:hover {
+  background: #4a3c6b;
+}
+
+.social-buttons button:last-child:hover {
+  background: #315571;
+}
+
+.login-form button[type='submit']:hover {
+  background: #afe9d8;
+}
+
+body.light-theme {
+  background: #f0f1f3;
+  color: #18212d;
+}
+
+.light-theme header,
+.light-theme footer {
+  background: #e7e5ef;
+  border-color: #aaa9be;
+  color: #34445a;
+}
+
+.light-theme h1 {
+  color: #34445a;
+}
+
+.light-theme main {
+  background: #fcfbff;
+  border-color: #aaa9be;
+}
+
+.light-theme h2 {
+  color: #205e92;
+}
+
+.light-theme h2::before {
+  color: #617185;
+}
+
+.light-theme label {
+  color: #234f79;
+}
+
+.light-theme label[for='login']::before,
+.light-theme label[for='password']::before {
+  color: #824d9a;
+}
+
+.light-theme label[for='login']::after,
+.light-theme label[for='password']::after {
+  color: #27313e;
+}
+
+.light-theme input[type='text'],
+.light-theme input[type='password'] {
+  background: #f7f9fc;
+  border-color: #718198;
+  color: #263b27;
+}
+
+.light-theme input::placeholder {
+  color: #66788d;
+}
+
+.light-theme button {
+  background: #c9d9eb;
+  border-color: #607995;
+  color: #14283f;
+}
+
+.light-theme button:hover {
+  background: #afc5de;
+}
+
+.light-theme button:focus-visible,
+.light-theme input:focus-visible {
+  outline-color: #205e92;
+}
+
+.light-theme #remember:checked + label {
+  color: #285d38;
+}
+
+.light-theme input[aria-invalid='true'] {
+  border-color: #ad2929;
+}
+
+.light-theme #message {
+  color: #285d38;
+}
+
+.light-theme .social-buttons button:first-child {
+  background: #f0e8f7;
+  border-color: #a084b2;
+  color: #4a315c;
+}
+
+.light-theme .social-buttons button:last-child {
+  background: #e5eef5;
+  border-color: #7e9fb7;
+  color: #274c66;
+}
+
+.light-theme .login-form button[type='submit'] {
+  background: #b7e3d3;
+  border-color: #72ac96;
+  color: #174536;
+}
+
+.light-theme .social-buttons button:first-child:hover {
+  background: #e2d4ef;
+}
+
+.light-theme .social-buttons button:last-child:hover {
+  background: #d3e4f0;
+}
+
+.light-theme .login-form button[type='submit']:hover {
+  background: #9ed5c0;
+}
+
+@media (max-width: 480px) {
+  .social-buttons {
+    grid-template-columns: 1fr;
+  }
+}
+
+.notification {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 390px;
+  max-width: calc(100vw - 32px);
+  padding: 16px;
+  border: 1px solid #e8a4a1;
+  border-radius: 8px;
+  background-color: #38252d;
+  background-image: linear-gradient(#71444a, #71444a);
+  background-repeat: no-repeat;
+  color: #fff3f1;
+  line-height: 1.5;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition: 0.25s;
+  pointer-events: none;
+}
+
+.notification.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  animation: notification-timer 5s linear forwards;
+}
+
+@keyframes notification-timer {
+  from {
+    background-size: 100% 100%;
+  }
+  to {
+    background-size: 0% 100%;
+  }
+}
+
+body.light-theme .notification {
+  background-color: #fff3f1;
+  background-image: linear-gradient(#f8d4d0, #f8d4d0);
+  border-color: #b94b4b;
+  color: #651d1d;
+}
